@@ -153,7 +153,7 @@ def _fetch_component_uuids(lcsc_id: str) -> list[str] | None:
     uuids = []
     for item in result:
         if isinstance(item, dict):
-            uuid = item.get("uuid") or item.get("component_uuid", "")
+            uuid = item.get("component_uuid") or item.get("uuid", "")
             if uuid:
                 uuids.append(uuid)
         elif isinstance(item, str):

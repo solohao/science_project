@@ -11,11 +11,16 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
+import sys
 import uuid as uuidlib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+# Allow importing easyeda_api from the same directory in this stripped Python build.
+sys.path.insert(0, os.path.dirname(__file__) if __file__ else os.getcwd())
 
 from easyeda_api import fetch_easyeda_component
 
@@ -37,9 +42,9 @@ COMPONENTS = [
     # USB-UART
     {"ref": "U5", "lcsc": "C14267", "value": "CH340G", "x": 1250, "y": 750, "rot": 0},
     # USB connector
-    {"ref": "J2", "lcsc": "C393940", "value": "MICRO_USB", "x": 1550, "y": 800, "rot": 180},
+    {"ref": "J2", "lcsc": "C393940", "value": "MICRO_USB", "x": 1550, "y": 800, "rot": 0},
     # LDO
-    {"ref": "U4", "lcsc": "C6186", "value": "AMS1117-3.3", "x": 1550, "y": 550, "rot": 90},
+    {"ref": "U4", "lcsc": "C6186", "value": "AMS1117-3.3", "x": 1550, "y": 550, "rot": 0},
     # Crystal 8MHz for STM32
     {"ref": "X1", "lcsc": "C57131", "value": "8MHz", "x": 1050, "y": 750, "rot": 0},
     # 12MHz crystal for CH340G
@@ -48,22 +53,22 @@ COMPONENTS = [
 
 PASSIVES = [
     # Decoupling / filter capacitors
-    {"ref": "C1", "lcsc": "C14663", "value": "100nF", "x": 1400, "y": 250, "rot": 90},
-    {"ref": "C2", "lcsc": "C14663", "value": "100nF", "x": 1450, "y": 500, "rot": 90},
-    {"ref": "C3", "lcsc": "C14663", "value": "100nF", "x": 700, "y": 200, "rot": 90},
-    {"ref": "C4", "lcsc": "C14663", "value": "100nF", "x": 750, "y": 500, "rot": 90},
-    {"ref": "C5", "lcsc": "C1691", "value": "10uF", "x": 1500, "y": 250, "rot": 90},
-    {"ref": "C6", "lcsc": "C1691", "value": "10uF", "x": 1500, "y": 650, "rot": 90},
+    {"ref": "C1", "lcsc": "C14663", "value": "100nF", "x": 1400, "y": 250, "rot": 0},
+    {"ref": "C2", "lcsc": "C14663", "value": "100nF", "x": 1450, "y": 500, "rot": 0},
+    {"ref": "C3", "lcsc": "C14663", "value": "100nF", "x": 700, "y": 200, "rot": 0},
+    {"ref": "C4", "lcsc": "C14663", "value": "100nF", "x": 750, "y": 500, "rot": 0},
+    {"ref": "C5", "lcsc": "C1691", "value": "10uF", "x": 1500, "y": 250, "rot": 0},
+    {"ref": "C6", "lcsc": "C1691", "value": "10uF", "x": 1500, "y": 650, "rot": 0},
     # Crystal load caps
     {"ref": "C7", "lcsc": "C1647", "value": "18pF", "x": 1100, "y": 700, "rot": 0},
     {"ref": "C8", "lcsc": "C1647", "value": "18pF", "x": 1100, "y": 800, "rot": 0},
     {"ref": "C9", "lcsc": "C1653", "value": "22pF", "x": 1150, "y": 900, "rot": 0},
     {"ref": "C10", "lcsc": "C1653", "value": "22pF", "x": 1150, "y": 1000, "rot": 0},
     # I2C pullups
-    {"ref": "R1", "lcsc": "C21190", "value": "10k", "x": 900, "y": 450, "rot": 90},
-    {"ref": "R2", "lcsc": "C21190", "value": "10k", "x": 950, "y": 450, "rot": 90},
+    {"ref": "R1", "lcsc": "C21190", "value": "10k", "x": 900, "y": 450, "rot": 0},
+    {"ref": "R2", "lcsc": "C21190", "value": "10k", "x": 950, "y": 450, "rot": 0},
     # NRST pullup
-    {"ref": "R5", "lcsc": "C21190", "value": "10k", "x": 1450, "y": 350, "rot": 90},
+    {"ref": "R5", "lcsc": "C21190", "value": "10k", "x": 1450, "y": 350, "rot": 0},
     # LMP91000 external filter cap (between C1/C2)
     {"ref": "C11", "lcsc": "C14663", "value": "100nF", "x": 650, "y": 350, "rot": 0},
 ]
@@ -353,8 +358,8 @@ def transform_shape(shape: str, angle: int, dx: float, dy: float, id_map: dict[s
         rx, ry = parts[3], parts[4]
         w, h = float(parts[5]), float(parts[6])
         nx, ny, nw, nh, _ = rotate_rect(x, y, w, h, angle)
-        parts[1] = f"{nx:.2f}".rstrip("0").rstrip(".")
-        parts[2] = f"{ny:.2f}".rstrip("0").rstrip(".")
+        parts[1] = f"{nx + dx:.2f}".rstrip("0").rstrip(".")
+        parts[2] = f"{ny + dy:.2f}".rstrip("0").rstrip(".")
         if rx or ry:
             if angle in (90, 270):
                 parts[3], parts[4] = ry, rx
