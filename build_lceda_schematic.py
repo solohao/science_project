@@ -441,6 +441,9 @@ def transform_pin(shape: str, angle: int, dx: float, dy: float, ref: str) -> str
                     segs[i] = "~".join(fields)
                 except ValueError:
                     pass
+            elif len(fields) == 2 and fields[1].strip().upper().startswith("M"):
+                # arrow/path with leading visibility: visible~M...
+                segs[i] = fields[0] + "~" + transform_subpart_path(fields[1], angle, dx, dy)
 
     return "^^".join(segs)
 
