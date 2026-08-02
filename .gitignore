@@ -1,1 +1,9 @@
 __pycache__/
+.pytest_cache/
+
+# third-party tool repos vendored for local use only (each has its own git history/remote)
+电路/tools/jlc-eda/
+建模/tools/mcp-server-solidworks/
+
+# SolidWorks lock/temp files
+~$*.SLD*
