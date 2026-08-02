@@ -25,47 +25,50 @@ from easyeda_api import fetch_easyeda_component
 
 COMPONENTS = [
     # Sensor interface
-    {"ref": "J1", "lcsc": "C56816", "value": "SENSOR_6P", "x": 150, "y": 300, "rot": 0},
+    {"ref": "J1", "lcsc": "C56816", "value": "SENSOR_6P", "x": 200, "y": 400, "rot": 0},
     # Analog mux
-    {"ref": "U3", "lcsc": "C21379", "value": "CD4051", "x": 450, "y": 300, "rot": 0},
+    {"ref": "U3", "lcsc": "C21379", "value": "CD4051", "x": 500, "y": 400, "rot": 0},
     # Potentiostat/TIA
-    {"ref": "U2", "lcsc": "C2651584", "value": "LMP91000", "x": 800, "y": 300, "rot": 0},
+    {"ref": "U2", "lcsc": "C2651584", "value": "LMP91000", "x": 850, "y": 400, "rot": 0},
     # Voltage reference
-    {"ref": "U6", "lcsc": "C403698", "value": "ADR4525", "x": 800, "y": 600, "rot": 0},
+    {"ref": "U6", "lcsc": "C403698", "value": "ADR4525", "x": 850, "y": 680, "rot": 0},
     # MCU
-    {"ref": "U1", "lcsc": "C8734", "value": "STM32F103C8T6", "x": 1250, "y": 350, "rot": 0},
+    {"ref": "U1", "lcsc": "C8734", "value": "STM32F103C8T6", "x": 1450, "y": 400, "rot": 0},
     # USB-UART
-    {"ref": "U5", "lcsc": "C14267", "value": "CH340G", "x": 1250, "y": 750, "rot": 0},
+    {"ref": "U5", "lcsc": "C14267", "value": "CH340G", "x": 1400, "y": 850, "rot": 0},
     # USB connector
-    {"ref": "J2", "lcsc": "C393940", "value": "MICRO_USB", "x": 1550, "y": 800, "rot": 180},
+    {"ref": "J2", "lcsc": "C393940", "value": "MICRO_USB", "x": 1750, "y": 950, "rot": 90},
     # LDO
-    {"ref": "U4", "lcsc": "C6186", "value": "AMS1117-3.3", "x": 1550, "y": 550, "rot": 90},
+    {"ref": "U4", "lcsc": "C6186", "value": "AMS1117-3.3", "x": 1700, "y": 720, "rot": 0},
     # Crystal 8MHz for STM32
-    {"ref": "X1", "lcsc": "C57131", "value": "8MHz", "x": 1050, "y": 750, "rot": 0},
+    {"ref": "X1", "lcsc": "C57131", "value": "8MHz", "x": 1200, "y": 650, "rot": 0},
     # 12MHz crystal for CH340G
-    {"ref": "X2", "lcsc": "C16369", "value": "12MHz", "x": 1050, "y": 900, "rot": 0},
+    {"ref": "X2", "lcsc": "C16369", "value": "12MHz", "x": 1200, "y": 950, "rot": 0},
 ]
 
 PASSIVES = [
-    # Decoupling / filter capacitors
-    {"ref": "C1", "lcsc": "C14663", "value": "100nF", "x": 1400, "y": 250, "rot": 90},
-    {"ref": "C2", "lcsc": "C14663", "value": "100nF", "x": 1450, "y": 500, "rot": 90},
-    {"ref": "C3", "lcsc": "C14663", "value": "100nF", "x": 700, "y": 200, "rot": 90},
-    {"ref": "C4", "lcsc": "C14663", "value": "100nF", "x": 750, "y": 500, "rot": 90},
-    {"ref": "C5", "lcsc": "C1691", "value": "10uF", "x": 1500, "y": 250, "rot": 90},
-    {"ref": "C6", "lcsc": "C1691", "value": "10uF", "x": 1500, "y": 650, "rot": 90},
-    # Crystal load caps
-    {"ref": "C7", "lcsc": "C1647", "value": "18pF", "x": 1100, "y": 700, "rot": 0},
-    {"ref": "C8", "lcsc": "C1647", "value": "18pF", "x": 1100, "y": 800, "rot": 0},
-    {"ref": "C9", "lcsc": "C1653", "value": "22pF", "x": 1150, "y": 900, "rot": 0},
-    {"ref": "C10", "lcsc": "C1653", "value": "22pF", "x": 1150, "y": 1000, "rot": 0},
+    # STM32 decoupling / filter capacitors
+    {"ref": "C1", "lcsc": "C14663", "value": "100nF", "x": 1280, "y": 250, "rot": 0},
+    {"ref": "C2", "lcsc": "C14663", "value": "100nF", "x": 1620, "y": 250, "rot": 0},
+    # LMP91000 and reference bypass
+    {"ref": "C3", "lcsc": "C14663", "value": "100nF", "x": 700, "y": 250, "rot": 0},
+    {"ref": "C4", "lcsc": "C14663", "value": "100nF", "x": 1000, "y": 250, "rot": 0},
+    # Bulk input / output capacitors
+    {"ref": "C5", "lcsc": "C1691", "value": "10uF", "x": 1820, "y": 600, "rot": 0},
+    {"ref": "C6", "lcsc": "C1691", "value": "10uF", "x": 1850, "y": 800, "rot": 0},
+    # Crystal load caps for STM32 8 MHz
+    {"ref": "C7", "lcsc": "C1647", "value": "18pF", "x": 1120, "y": 620, "rot": 0},
+    {"ref": "C8", "lcsc": "C1647", "value": "18pF", "x": 1120, "y": 720, "rot": 0},
+    # Crystal load caps for CH340G 12 MHz
+    {"ref": "C9", "lcsc": "C1653", "value": "22pF", "x": 1120, "y": 900, "rot": 0},
+    {"ref": "C10", "lcsc": "C1653", "value": "22pF", "x": 1120, "y": 1000, "rot": 0},
     # I2C pullups
-    {"ref": "R1", "lcsc": "C21190", "value": "10k", "x": 900, "y": 450, "rot": 90},
-    {"ref": "R2", "lcsc": "C21190", "value": "10k", "x": 950, "y": 450, "rot": 90},
+    {"ref": "R1", "lcsc": "C21190", "value": "10k", "x": 1050, "y": 520, "rot": 90},
+    {"ref": "R2", "lcsc": "C21190", "value": "10k", "x": 1110, "y": 520, "rot": 90},
     # NRST pullup
-    {"ref": "R5", "lcsc": "C21190", "value": "10k", "x": 1450, "y": 350, "rot": 90},
-    # LMP91000 external filter cap (between C1/C2)
-    {"ref": "C11", "lcsc": "C14663", "value": "100nF", "x": 650, "y": 350, "rot": 0},
+    {"ref": "R5", "lcsc": "C21190", "value": "10k", "x": 1700, "y": 250, "rot": 0},
+    # LMP91000 external filter cap (between C1_NET and C2_NET)
+    {"ref": "C11", "lcsc": "C14663", "value": "100nF", "x": 680, "y": 400, "rot": 0},
 ]
 
 # Pin-to-net mapping for the key nets in this schematic.
@@ -131,11 +134,12 @@ CONNECTIONS = {
 }
 
 MODULES = [
-    {"name": "Sensor Interface", "x": 50, "y": 150, "w": 300, "h": 250},
-    {"name": "Analog MUX", "x": 350, "y": 150, "w": 250, "h": 250},
-    {"name": "Potentiostat / TIA", "x": 650, "y": 150, "w": 300, "h": 250},
-    {"name": "MCU", "x": 1000, "y": 150, "w": 500, "h": 350},
-    {"name": "Power & USB-UART", "x": 1000, "y": 500, "w": 800, "h": 350},
+    {"name": "Sensor Interface", "x": 80, "y": 220, "w": 280, "h": 320},
+    {"name": "Analog MUX", "x": 380, "y": 220, "w": 260, "h": 320},
+    {"name": "Potentiostat / TIA", "x": 680, "y": 220, "w": 320, "h": 320},
+    {"name": "Voltage Reference", "x": 680, "y": 560, "w": 320, "h": 180},
+    {"name": "MCU", "x": 1080, "y": 220, "w": 540, "h": 360},
+    {"name": "Power & USB-UART", "x": 1080, "y": 600, "w": 860, "h": 420},
 ]
 
 
@@ -622,24 +626,41 @@ def build_schematic(output_path: str | Path) -> None:
             "bbox": (minx, miny, maxx, maxy),
         }
 
-    # Add netlabels attached to each used pin
+    # Group pins by net for each component and route a single netlabel per net.
+    # This drastically reduces label clutter while preserving logical connectivity.
     dir_map = {0: (1, 0), 90: (0, 1), 180: (-1, 0), 270: (0, -1)}
     for ref, pin_map in CONNECTIONS.items():
         comp_data = placed.get(ref)
         if not comp_data:
             continue
         pins = comp_data["pins"]
+        # Group by net
+        net_groups: dict[str, list[tuple[float, float, int]]] = {}
         for pin_num, net_name in pin_map.items():
             if pin_num not in pins:
                 continue
-            px, py, prot = pins[pin_num]
-            dx, dy = dir_map.get(prot, (1, 0))
-            # Place the net label a bit outside the pin and wire to it
-            lx = px + dx * 15
-            ly = py + dy * 15
-            shape_list.append(make_wire(px, py, lx, ly, new_gge(gge_counter)))
-            gge_counter += 1
-            shape_list.append(make_netlabel(lx, ly, net_name, new_gge(gge_counter)))
+            net_groups.setdefault(net_name, []).append(pins[pin_num])
+
+        for net_name, pin_infos in net_groups.items():
+            avg_x = sum(p[0] for p in pin_infos) / len(pin_infos)
+            avg_y = sum(p[1] for p in pin_infos) / len(pin_infos)
+            avg_dx = sum(dir_map.get(p[2], (1, 0))[0] for p in pin_infos)
+            avg_dy = sum(dir_map.get(p[2], (1, 0))[1] for p in pin_infos)
+            norm = math.hypot(avg_dx, avg_dy)
+            if norm < 0.1:
+                # Default rightward if no clear direction
+                ux, uy = 1.0, 0.0
+            else:
+                ux, uy = avg_dx / norm, avg_dy / norm
+            # Junction point slightly outside the component
+            jx = avg_x + ux * 25
+            jy = avg_y + uy * 25
+            # Draw a wire from each pin to the junction
+            for px, py, _ in pin_infos:
+                shape_list.append(make_wire(px, py, jx, jy, new_gge(gge_counter), color="#008800"))
+                gge_counter += 1
+            # Place one netlabel at the junction
+            shape_list.append(make_netlabel(jx, jy, net_name, new_gge(gge_counter)))
             gge_counter += 1
 
     # Module dashed boxes
@@ -650,23 +671,20 @@ def build_schematic(output_path: str | Path) -> None:
         gge_counter += 1
         shape_list.extend(make_module_box(mod["x"], mod["y"], mod["w"], mod["h"], mod["name"], text_gge, rect_gge))
 
-    # Strategic netlabels not already attached to a component pin
+    # Strategic netlabels for cross-module readability (placed in empty spaces)
     extra_nets = {
-        "WE1": (250, 280),
-        "WE2": (250, 300),
-        "WE3": (250, 320),
-        "RE": (250, 340),
-        "CE": (250, 360),
-        "MUX_OUT": (600, 280),
-        "VOUT": (950, 280),
-        "I2C_SCL": (1150, 380),
-        "I2C_SDA": (1150, 400),
-        "USART_TX": (1350, 680),
-        "USART_RX": (1350, 700),
-        "3V3": (1450, 480),
-        "5V": (1500, 680),
-        "GND": (1500, 830),
-        "VREF": (850, 480),
+        "WE1": (260, 280),
+        "WE2": (260, 300),
+        "WE3": (260, 320),
+        "RE": (260, 340),
+        "CE": (260, 360),
+        "MUX_OUT": (620, 280),
+        "VOUT": (980, 280),
+        "I2C_SCL": (1180, 380),
+        "I2C_SDA": (1180, 400),
+        "USART_TX": (1380, 680),
+        "USART_RX": (1380, 700),
+        "VREF": (880, 480),
     }
     for name, (nx, ny) in extra_nets.items():
         shape_list.append(make_netlabel(nx, ny, name, new_gge(gge_counter)))
