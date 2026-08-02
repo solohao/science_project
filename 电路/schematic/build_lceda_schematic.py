@@ -67,8 +67,12 @@ PASSIVES = [
     {"ref": "R2", "lcsc": "C21190", "value": "10k", "x": 1110, "y": 520, "rot": 90},
     # NRST pullup
     {"ref": "R5", "lcsc": "C21190", "value": "10k", "x": 1700, "y": 250, "rot": 0},
-    # LMP91000 external filter cap (between C1_NET and C2_NET)
-    {"ref": "C11", "lcsc": "C14663", "value": "100nF", "x": 680, "y": 400, "rot": 0},
+    # LMP91000 external filter cap between C1/C2 pins (10 nF)
+    {"ref": "C11", "lcsc": "C1589", "value": "10nF", "x": 940, "y": 415, "rot": 0},
+    # LMP91000 VOUT stabilisation capacitor (10 nF to AGND)
+    {"ref": "C12", "lcsc": "C1589", "value": "10nF", "x": 940, "y": 455, "rot": 0},
+    # ADR4525 VREF output bypass (100 nF to GND)
+    {"ref": "C13", "lcsc": "C14663", "value": "100nF", "x": 930, "y": 685, "rot": 0},
 ]
 
 # Pin-to-net mapping for the key nets in this schematic.
@@ -128,6 +132,8 @@ CONNECTIONS = {
     "C9": {1: "USB_12M_1", 2: "GND"},
     "C10": {1: "USB_12M_2", 2: "GND"},
     "C11": {1: "C1_NET", 2: "C2_NET"},
+    "C12": {1: "VOUT", 2: "GND"},
+    "C13": {1: "VREF", 2: "GND"},
     "R1": {1: "I2C_SCL", 2: "3V3"},
     "R2": {1: "I2C_SDA", 2: "3V3"},
     "R5": {1: "NRST", 2: "3V3"},
@@ -734,3 +740,7 @@ def build_schematic(output_path: str | Path) -> None:
 
 if __name__ == "__main__":
     build_schematic(Path(__file__).with_name("semen_sensor_3ch.json"))
+    # Pro-edition import uses the same Standard-format file
+    Path(__file__).with_name("semen_sensor_3ch_pro_import.json").write_text(
+        Path(__file__).with_name("semen_sensor_3ch.json").read_text(), encoding="utf-8"
+    )

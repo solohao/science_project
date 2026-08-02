@@ -34,7 +34,12 @@ base.PASSIVES[:] = [
     {"ref": "R1", "lcsc": "C21190", "value": "10k", "x": 1250, "y": 800, "rot": 90},
     {"ref": "R2", "lcsc": "C21190", "value": "10k", "x": 1320, "y": 800, "rot": 90},
     {"ref": "R5", "lcsc": "C21190", "value": "10k", "x": 2200, "y": 600, "rot": 90},
-    {"ref": "C11", "lcsc": "C14663", "value": "100nF", "x": 900, "y": 500, "rot": 0},
+    # LMP91000 external filter cap between C1/C2 pins (10 nF)
+    {"ref": "C11", "lcsc": "C1589", "value": "10nF", "x": 1240, "y": 470, "rot": 0},
+    # LMP91000 VOUT stabilisation capacitor (10 nF to AGND)
+    {"ref": "C12", "lcsc": "C1589", "value": "10nF", "x": 1240, "y": 520, "rot": 0},
+    # ADR4525 VREF output bypass (100 nF to GND)
+    {"ref": "C13", "lcsc": "C14663", "value": "100nF", "x": 1230, "y": 705, "rot": 0},
 ]
 
 base.MODULES[:] = [
@@ -46,4 +51,7 @@ base.MODULES[:] = [
 ]
 
 # Boundary labels are kept, but moved away from the component bodies.
-base.build_schematic(Path(__file__).with_name("semen_sensor_3ch_modular_pro_import.json"))
+base.build_schematic(Path(__file__).with_name("semen_sensor_3ch_modular.json"))
+Path(__file__).with_name("semen_sensor_3ch_modular_pro_import.json").write_text(
+    Path(__file__).with_name("semen_sensor_3ch_modular.json").read_text(), encoding="utf-8"
+)
